@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Квартирник студентов в Екатеринбурге: музыка, кино, настольные игры, еда и общение.">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Квартирник студентов в Екатеринбурге</title>
+</head>
+
+<body id="start">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a class="logo" href="#start">
+                Квартирник
+            </a>
+
+            <nav class="navigation">
+                <ul class="navigation__list">
+                    <li class="navigation__item">
+                        <a class="navigation__link" href="#about-us">
+                            О нас
+                        </a>
+                    </li>
+
+                    <li class="navigation__item">
+                        <a class="navigation__link" href="#what-awaits">
+                            Что вас ждёт
+                        </a>
+                    </li>
+
+                    <li class="navigation__item">
+                        <a class="navigation__link" href="#music">
+                            Плейлист
+                        </a>
+                    </li>
+
+                    <li class="navigation__item">
+                        <a class="navigation__link" href="#contacts">
+                            Контакты
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero section">
+            <div class="container hero__inner">
+
+                <div class="hero__content">
+                    <p class="hero__suptitle">
+                        Студенческое мероприятие
+                    </p>
+
+                    <h1 class="hero__title">
+                        Квартирник
+                    </h1>
+
+                    <p class="hero__text">
+                        Приглашаем всех желающих посетить наше мероприятие,
+                        познакомиться с новыми людьми и провести вечер
+                        в уютной атмосфере.
+                    </p>
+
+                    <a class="button hero__button" href="#about-us">
+                        Узнать больше
+                    </a>
+                </div>
+
+                <div class="hero__image-wrapper">
+                    <img class="hero__image" src="styl.png" alt="Стул" draggable="false">
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about section" id="about-us">
+            <div class="container about__inner">
+
+                <div class="about__content">
+                    <h2 class="section-title">
+                        О нас
+                    </h2>
+
+                    <p class="about__text">
+                        Мы — студенты, которые решили отметить Фестиваль молодёжи
+                        необычно: без формальностей, скучных речей и строгого
+                        дресс-кода.
+                    </p>
+
+                    <p class="about__text">
+                        Вас ждут музыка, общение, улыбки и уютная атмосфера,
+                        в которой каждый сможет почувствовать себя своим.
+                    </p>
+
+                    <p class="about__text">
+                        На встрече можно будет поделиться своими историями,
+                        найти новых друзей и просто приятно провести вечер
+                        в компании единомышленников.
+                    </p>
+
+                    <p class="about__text">
+                        Пригласительные билеты не нужны. Просто покажите эту
+                        страницу организаторам при встрече и присоединяйтесь
+                        к празднику.
+                    </p>
+
+                    <p class="about__text">
+                        Берите с собой хорошее настроение, друзей и желание
+                        провести незабываемый вечер.
+                    </p>
+                </div>
+
+                <div class="about__details">
+
+                    <div class="map" id="map">
+                        <script type="text/javascript" charset="utf-8" async
+                            src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A8256e7f57248920366542eba03f72ea04c964ceb00a6bfc2a2d58119d1f89e7b&amp;width=846&amp;height=400&amp;lang=ru_RU&amp;scroll=true"></script>
+                    </div>
+
+                    <div class="event-info">
+                        <h3 class="event-info__title">
+                            Место и время
+                        </h3>
+
+                        <p class="event-info__item">
+                            <span class="event-info__label">
+                                Дата:
+                            </span>
+
+                            <time datetime="2026-09-13T17:00:00">
+                                13 сентября 2026 года
+                            </time>
+                        </p>
+
+                        <p class="event-info__item">
+                            <span class="event-info__label">
+                                Начало:
+                            </span>
+
+                            <time datetime="2026-09-13T17:00:00">
+                                17:00
+                            </time>
+                        </p>
+
+                        <p class="event-info__item">
+                            <span class="event-info__label">
+                                Место встречи:
+                            </span>
+
+                            около «ФоКа»
+                        </p>
+
+                        <address class="event-info__address">
+                            улица Санаторная, 24, Екатеринбург
+                        </address>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="program section" id="what-awaits">
+            <div class="container">
+
+                <h2 class="section-title">
+                    Что вас ждёт
+                </h2>
+
+                <p class="section-intro">
+                    Мы подготовили уютный вечер с музыкой, общением,
+                    вкусной едой и развлечениями для каждого гостя.
+                </p>
+
+                <div class="program__list">
+
+                    <article class="program-card">
+                        <div class="program-card__content">
+                            <h3 class="program-card__title">
+                                Кальян
+                            </h3>
+
+                            <p class="program-card__text">
+                                На мероприятии будет оборудована зона с кальяном,
+                                где гости смогут расслабиться и пообщаться.
+                            </p>
+                        </div>
+
+                        <img class="program-card__image" src="kalik.png" alt="Кальян" loading="lazy">
+                    </article>
+
+                    <article class="program-card program-card--reverse">
+                        <div class="program-card__content">
+                            <h3 class="program-card__title">
+                                Живая музыка
+                            </h3>
+
+                            <p class="program-card__text">
+                                В течение вечера для вас выступят музыканты
+                                и исполнят песни в уютной квартирной атмосфере.
+                            </p>
+                        </div>
+
+                        <img class="program-card__image" src="gitara.png" alt="Гитара" loading="lazy">
+                    </article>
+
+                    <article class="program-card">
+                        <div class="program-card__content">
+                            <h3 class="program-card__title">
+                                Музыка на фоне
+                            </h3>
+
+                            <p class="program-card__text">
+                                Между выступлениями будет звучать фоновая музыка.
+                                Ниже на странице представлен плейлист, который
+                                поможет заранее познакомиться с настроением
+                                квартирника.
+                            </p>
+                        </div>
+
+                        <img class="program-card__image" src="music.png" alt="Музыкальная колонка" loading="lazy">
+                    </article>
+
+                    <article class="program-card program-card--reverse">
+                        <div class="program-card__content">
+                            <h3 class="program-card__title">
+                                Еда и угощения
+                            </h3>
+
+                            <p class="program-card__text">
+                                Вас ждут разные закуски и блюда, которые можно
+                                будет попробовать во время мероприятия.
+                            </p>
+                        </div>
+
+                        <img class="program-card__image" src="chips.png" alt="Закуски" loading="lazy">
+                    </article>
+
+                    <article class="program-card">
+                        <div class="program-card__content">
+                            <h3 class="program-card__title">
+                                Кино
+                            </h3>
+
+                            <p class="program-card__text">
+                                В программе вечера будет просмотр фильма.
+                                Какое именно кино мы будем смотреть, гости
+                                выберут совместным голосованием прямо
+                                на квартирнике.
+                            </p>
+                        </div>
+
+                        <img class="program-card__image" src="TV.png" alt="Телевизор" loading="lazy">
+                    </article>
+
+                    <article class="program-card program-card--reverse">
+                        <div class="program-card__content">
+                            <h3 class="program-card__title">
+                                Настольные игры
+                            </h3>
+
+                            <p class="program-card__text">
+                                У каждого желающего будет возможность поиграть
+                                в настольные игры, посоревноваться, посмеяться
+                                и познакомиться с другими участниками.
+                            </p>
+                        </div>
+
+                        <img class="program-card__image" src="bunker.png" alt="Настольная игра" loading="lazy">
+                    </article>
+
+                </div>
+
+                <aside class="notice">
+                    <h3 class="notice__title">
+                        Важно
+                    </h3>
+
+                    <p class="notice__text">
+                        Если вы планируете употреблять алкоголь, принесите
+                        его самостоятельно. Пожалуйста, употребляйте алкоголь
+                        ответственно и соблюдайте правила поведения
+                        на мероприятии.
+                    </p>
+
+                    <p class="notice__text">
+                        Берите с собой хорошее настроение и готовность провести
+                        вечер в дружеской и творческой атмосфере.
+                    </p>
+                </aside>
+
+            </div>
+        </section>
+
+        <section class="playlist section" id="music">
+            <div class="container">
+
+                <h2 class="section-title">
+                    Плейлист
+                </h2>
+
+                <p class="section-intro">
+                    Здесь представлена музыка, которая будет играть
+                    на мероприятии. Вы также можете предложить свою композицию,
+                    написав нам в контакты.
+                </p>
+
+                <div class="playlist__frame">
+                    <iframe class="playlist__iframe" src="https://music.yandex.ru/iframe/playlist/zeka.150/1020"
+                        allow="clipboard-write" loading="lazy">
+                        <p>
+                            Ваш браузер не поддерживает встроенный плейлист.
+                        </p>
+                    </iframe>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="contacts section" id="contacts">
+            <div class="container">
+
+                <h2 class="section-title">
+                    Контакты
+                </h2>
+
+                <address class="contacts__list">
+                    <p class="contacts__item">
+                        Телефон:
+                        <a href="tel:+79090023453">
+                            +7 (909) 002-34-53
+                        </a>
+                    </p>
+
+                    <p class="contacts__item">
+                        Telegram:
+                        <a href="https://t.me/zfsob">
+                            @zfsob
+                        </a>
+                    </p>
+                </address>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+
+            <a class="footer__link" href="#start">
+                В начало
+            </a>
+
+            <p class="footer__copyright">
+                &copy; Сообщество студентов, 2026
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
