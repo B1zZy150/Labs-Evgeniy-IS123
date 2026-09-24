@@ -12,4 +12,7 @@ CREATE TABLE IF NOT EXISTS tasks (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+
+
+
 CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id);
