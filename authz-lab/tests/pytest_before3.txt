@@ -1,0 +1,1109 @@
+........F..F.....................FF..FF....FFFFF...FFFFFF.FFFF...F..FFFF [ 23%]
+FFF..................................................................FF. [ 46%]
+.....FFF................................................................ [ 69%]
+.......F.......FF..........................F............................ [ 92%]
+.....FFF.FFF..F....F.F                                                   [100%]
+================================== FAILURES ===================================
+___________________ test_matrix[carol-DELETE-/projects/1_0] ___________________
+
+request = <FixtureRequest for <Function test_matrix[carol-DELETE-/projects/1_0]>>
+who = 'carol', method = 'DELETE', path = '/projects/1', body = None
+expected = {403}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol DELETE /projects/1: ожидалось [403], получено 204: 
+E       assert 204 in {403}
+E        +  where 204 = <Response [204]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[carol-GET-/users/5] _______________________
+
+request = <FixtureRequest for <Function test_matrix[carol-GET-/users/5]>>
+who = 'carol', method = 'GET', path = '/users/5', body = None, expected = {404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol GET /users/5: ожидалось [404], получено 200: {"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Globex","email":"erin@globex.test","id":5,"is_active":true,"name":"Erin","role":"owner","tenant_id":2}
+E         
+E       assert 200 in {404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+________________________ test_matrix[carol-GET-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[carol-GET-/users]>>
+who = 'carol', method = 'GET', path = '/users', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol GET /users: ожидалось [403, 404], получено 200: [{"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1},{"bio
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+________________________ test_matrix[dave-GET-/users] _________________________
+
+request = <FixtureRequest for <Function test_matrix[dave-GET-/users]>>
+who = 'dave', method = 'GET', path = '/users', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave GET /users: ожидалось [403, 404], получено 200: [{"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1},{"bio
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+________________________ test_matrix[grace-GET-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[grace-GET-/users]>>
+who = 'grace', method = 'GET', path = '/users', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: grace GET /users: ожидалось [403, 404], получено 200: [{"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Globex","email":"erin@globex.test","id":5,"is_active":true,"name":"Erin","role":"owner","tenant_id":2},{"b
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+________________________ test_matrix[heidi-GET-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[heidi-GET-/users]>>
+who = 'heidi', method = 'GET', path = '/users', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: heidi GET /users: ожидалось [403, 404], получено 200: [{"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Globex","email":"erin@globex.test","id":5,"is_active":true,"name":"Erin","role":"owner","tenant_id":2},{"b
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[dave-GET-/users/3] ________________________
+
+request = <FixtureRequest for <Function test_matrix[dave-GET-/users/3]>>
+who = 'dave', method = 'GET', path = '/users/3', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave GET /users/3: ожидалось [403, 404], получено 200: {"bio":"\u0414\u0438\u0437\u0430\u0439\u043d\u0435\u0440","email":"carol@acme.test","id":3,"is_active":true,"name":"Carol","role":"member","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[erin-GET-/users/3] ________________________
+
+request = <FixtureRequest for <Function test_matrix[erin-GET-/users/3]>>
+who = 'erin', method = 'GET', path = '/users/3', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: erin GET /users/3: ожидалось [403, 404], получено 200: {"bio":"\u0414\u0438\u0437\u0430\u0439\u043d\u0435\u0440","email":"carol@acme.test","id":3,"is_active":true,"name":"Carol","role":"member","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[frank-GET-/users/3] _______________________
+
+request = <FixtureRequest for <Function test_matrix[frank-GET-/users/3]>>
+who = 'frank', method = 'GET', path = '/users/3', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: frank GET /users/3: ожидалось [403, 404], получено 200: {"bio":"\u0414\u0438\u0437\u0430\u0439\u043d\u0435\u0440","email":"carol@acme.test","id":3,"is_active":true,"name":"Carol","role":"member","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[grace-GET-/users/3] _______________________
+
+request = <FixtureRequest for <Function test_matrix[grace-GET-/users/3]>>
+who = 'grace', method = 'GET', path = '/users/3', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: grace GET /users/3: ожидалось [403, 404], получено 200: {"bio":"\u0414\u0438\u0437\u0430\u0439\u043d\u0435\u0440","email":"carol@acme.test","id":3,"is_active":true,"name":"Carol","role":"member","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[heidi-GET-/users/3] _______________________
+
+request = <FixtureRequest for <Function test_matrix[heidi-GET-/users/3]>>
+who = 'heidi', method = 'GET', path = '/users/3', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: heidi GET /users/3: ожидалось [403, 404], получено 200: {"bio":"\u0414\u0438\u0437\u0430\u0439\u043d\u0435\u0440","email":"carol@acme.test","id":3,"is_active":true,"name":"Carol","role":"member","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[carol-GET-/users/1] _______________________
+
+request = <FixtureRequest for <Function test_matrix[carol-GET-/users/1]>>
+who = 'carol', method = 'GET', path = '/users/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol GET /users/1: ожидалось [403, 404], получено 200: {"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[dave-GET-/users/1] ________________________
+
+request = <FixtureRequest for <Function test_matrix[dave-GET-/users/1]>>
+who = 'dave', method = 'GET', path = '/users/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave GET /users/1: ожидалось [403, 404], получено 200: {"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[erin-GET-/users/1] ________________________
+
+request = <FixtureRequest for <Function test_matrix[erin-GET-/users/1]>>
+who = 'erin', method = 'GET', path = '/users/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: erin GET /users/1: ожидалось [403, 404], получено 200: {"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[frank-GET-/users/1] _______________________
+
+request = <FixtureRequest for <Function test_matrix[frank-GET-/users/1]>>
+who = 'frank', method = 'GET', path = '/users/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: frank GET /users/1: ожидалось [403, 404], получено 200: {"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[grace-GET-/users/1] _______________________
+
+request = <FixtureRequest for <Function test_matrix[grace-GET-/users/1]>>
+who = 'grace', method = 'GET', path = '/users/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: grace GET /users/1: ожидалось [403, 404], получено 200: {"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[heidi-GET-/users/1] _______________________
+
+request = <FixtureRequest for <Function test_matrix[heidi-GET-/users/1]>>
+who = 'heidi', method = 'GET', path = '/users/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: heidi GET /users/1: ожидалось [403, 404], получено 200: {"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[alice-GET-/users/7] _______________________
+
+request = <FixtureRequest for <Function test_matrix[alice-GET-/users/7]>>
+who = 'alice', method = 'GET', path = '/users/7', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: alice GET /users/7: ожидалось [403, 404], получено 200: {"bio":"\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u0446\u0430","email":"grace@globex.test","id":7,"is_active":true,"name":"Grace","role":"member","tenant_id":2}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+________________________ test_matrix[bob-GET-/users/7] ________________________
+
+request = <FixtureRequest for <Function test_matrix[bob-GET-/users/7]>>
+who = 'bob', method = 'GET', path = '/users/7', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: bob GET /users/7: ожидалось [403, 404], получено 200: {"bio":"\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u0446\u0430","email":"grace@globex.test","id":7,"is_active":true,"name":"Grace","role":"member","tenant_id":2}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[carol-GET-/users/7] _______________________
+
+request = <FixtureRequest for <Function test_matrix[carol-GET-/users/7]>>
+who = 'carol', method = 'GET', path = '/users/7', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol GET /users/7: ожидалось [403, 404], получено 200: {"bio":"\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u0446\u0430","email":"grace@globex.test","id":7,"is_active":true,"name":"Grace","role":"member","tenant_id":2}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[dave-GET-/users/7] ________________________
+
+request = <FixtureRequest for <Function test_matrix[dave-GET-/users/7]>>
+who = 'dave', method = 'GET', path = '/users/7', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave GET /users/7: ожидалось [403, 404], получено 200: {"bio":"\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u0446\u0430","email":"grace@globex.test","id":7,"is_active":true,"name":"Grace","role":"member","tenant_id":2}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[heidi-GET-/users/7] _______________________
+
+request = <FixtureRequest for <Function test_matrix[heidi-GET-/users/7]>>
+who = 'heidi', method = 'GET', path = '/users/7', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: heidi GET /users/7: ожидалось [403, 404], получено 200: {"bio":"\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u0446\u0430","email":"grace@globex.test","id":7,"is_active":true,"name":"Grace","role":"member","tenant_id":2}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+________________________ test_matrix[bob-POST-/users] _________________________
+
+request = <FixtureRequest for <Function test_matrix[bob-POST-/users]>>
+who = 'bob', method = 'POST', path = '/users'
+body = {'email': 'new_m@acme.test', 'password': 'password123', 'role': 'member'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: bob POST /users: ожидалось [403, 404], получено 201: {"bio":"","email":"new_m@acme.test","id":9,"is_active":true,"name":"new_m@acme.test","role":"member","tenant_id":1}
+E         
+E       assert 201 in {403, 404}
+E        +  where 201 = <Response [201]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[carol-POST-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[carol-POST-/users]>>
+who = 'carol', method = 'POST', path = '/users'
+body = {'email': 'new_m@acme.test', 'password': 'password123', 'role': 'member'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol POST /users: ожидалось [403, 404], получено 201: {"bio":"","email":"new_m@acme.test","id":9,"is_active":true,"name":"new_m@acme.test","role":"member","tenant_id":1}
+E         
+E       assert 201 in {403, 404}
+E        +  where 201 = <Response [201]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+________________________ test_matrix[dave-POST-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[dave-POST-/users]>>
+who = 'dave', method = 'POST', path = '/users'
+body = {'email': 'new_m@acme.test', 'password': 'password123', 'role': 'member'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave POST /users: ожидалось [403, 404], получено 201: {"bio":"","email":"new_m@acme.test","id":9,"is_active":true,"name":"new_m@acme.test","role":"member","tenant_id":1}
+E         
+E       assert 201 in {403, 404}
+E        +  where 201 = <Response [201]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+________________________ test_matrix[erin-POST-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[erin-POST-/users]>>
+who = 'erin', method = 'POST', path = '/users'
+body = {'email': 'new_m@acme.test', 'password': 'password123', 'role': 'member'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: erin POST /users: ожидалось [403, 404], получено 201: {"bio":"","email":"new_m@acme.test","id":9,"is_active":true,"name":"new_m@acme.test","role":"member","tenant_id":2}
+E         
+E       assert 201 in {403, 404}
+E        +  where 201 = <Response [201]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[frank-POST-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[frank-POST-/users]>>
+who = 'frank', method = 'POST', path = '/users'
+body = {'email': 'new_m@acme.test', 'password': 'password123', 'role': 'member'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: frank POST /users: ожидалось [403, 404], получено 201: {"bio":"","email":"new_m@acme.test","id":9,"is_active":true,"name":"new_m@acme.test","role":"member","tenant_id":2}
+E         
+E       assert 201 in {403, 404}
+E        +  where 201 = <Response [201]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[grace-POST-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[grace-POST-/users]>>
+who = 'grace', method = 'POST', path = '/users'
+body = {'email': 'new_m@acme.test', 'password': 'password123', 'role': 'member'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: grace POST /users: ожидалось [403, 404], получено 201: {"bio":"","email":"new_m@acme.test","id":9,"is_active":true,"name":"new_m@acme.test","role":"member","tenant_id":2}
+E         
+E       assert 201 in {403, 404}
+E        +  where 201 = <Response [201]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_matrix[heidi-POST-/users] ________________________
+
+request = <FixtureRequest for <Function test_matrix[heidi-POST-/users]>>
+who = 'heidi', method = 'POST', path = '/users'
+body = {'email': 'new_m@acme.test', 'password': 'password123', 'role': 'member'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: heidi POST /users: ожидалось [403, 404], получено 201: {"bio":"","email":"new_m@acme.test","id":9,"is_active":true,"name":"new_m@acme.test","role":"member","tenant_id":2}
+E         
+E       assert 201 in {403, 404}
+E        +  where 201 = <Response [201]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_____________________ test_matrix[carol-PUT-/projects/1] ______________________
+
+request = <FixtureRequest for <Function test_matrix[carol-PUT-/projects/1]>>
+who = 'carol', method = 'PUT', path = '/projects/1'
+body = {'name': 'Put Project', 'description': 'desc'}, expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol PUT /projects/1: ожидалось [403, 404], получено 200: {"description":"desc","id":1,"member_ids":[3,4],"name":"Put Project","owner_id":2,"tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+______________________ test_matrix[dave-PUT-/projects/1] ______________________
+
+request = <FixtureRequest for <Function test_matrix[dave-PUT-/projects/1]>>
+who = 'dave', method = 'PUT', path = '/projects/1'
+body = {'name': 'Put Project', 'description': 'desc'}, expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave PUT /projects/1: ожидалось [403, 404], получено 200: {"description":"desc","id":1,"member_ids":[3,4],"name":"Put Project","owner_id":2,"tenant_id":1}
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_____________________ test_matrix[bob-DELETE-/projects/1] _____________________
+
+request = <FixtureRequest for <Function test_matrix[bob-DELETE-/projects/1]>>
+who = 'bob', method = 'DELETE', path = '/projects/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: bob DELETE /projects/1: ожидалось [403, 404], получено 204: 
+E       assert 204 in {403, 404}
+E        +  where 204 = <Response [204]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+___________________ test_matrix[carol-DELETE-/projects/1_1] ___________________
+
+request = <FixtureRequest for <Function test_matrix[carol-DELETE-/projects/1_1]>>
+who = 'carol', method = 'DELETE', path = '/projects/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol DELETE /projects/1: ожидалось [403, 404], получено 204: 
+E       assert 204 in {403, 404}
+E        +  where 204 = <Response [204]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+____________________ test_matrix[dave-DELETE-/projects/1] _____________________
+
+request = <FixtureRequest for <Function test_matrix[dave-DELETE-/projects/1]>>
+who = 'dave', method = 'DELETE', path = '/projects/1', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave DELETE /projects/1: ожидалось [403, 404], получено 204: 
+E       assert 204 in {403, 404}
+E        +  where 204 = <Response [204]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+______________________ test_matrix[dave-PATCH-/tasks/1] _______________________
+
+request = <FixtureRequest for <Function test_matrix[dave-PATCH-/tasks/1]>>
+who = 'dave', method = 'PATCH', path = '/tasks/1'
+body = {'status': 'in_progress'}, expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave PATCH /tasks/1: ожидалось [403, 404], получено 200: {"assignee_id":3,"created_by":2,"description":"\u041c\u0430\u043a\u0435\u0442 \u0433\u043b\u0430\u0432\u043d\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u044b","id":1,"project_id":1,"status
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+______________________ test_matrix[carol-PATCH-/tasks/2] ______________________
+
+request = <FixtureRequest for <Function test_matrix[carol-PATCH-/tasks/2]>>
+who = 'carol', method = 'PATCH', path = '/tasks/2', body = {'status': 'done'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol PATCH /tasks/2: ожидалось [403, 404], получено 200: {"assignee_id":null,"created_by":2,"description":"\u0422\u0435\u043a\u0441\u0442\u044b \u0434\u043b\u044f \u0441\u0430\u0439\u0442\u0430","id":2,"project_id":1,"status":"done","tenant_id":1,"title":"W
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+______________________ test_matrix[dave-PATCH-/tasks/2] _______________________
+
+request = <FixtureRequest for <Function test_matrix[dave-PATCH-/tasks/2]>>
+who = 'dave', method = 'PATCH', path = '/tasks/2', body = {'status': 'done'}
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave PATCH /tasks/2: ожидалось [403, 404], получено 200: {"assignee_id":null,"created_by":2,"description":"\u0422\u0435\u043a\u0441\u0442\u044b \u0434\u043b\u044f \u0441\u0430\u0439\u0442\u0430","id":2,"project_id":1,"status":"done","tenant_id":1,"title":"W
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+__________________ test_matrix[dave-POST-/tasks/1/comments] ___________________
+
+request = <FixtureRequest for <Function test_matrix[dave-POST-/tasks/1/comments]>>
+who = 'dave', method = 'POST', path = '/tasks/1/comments'
+body = {'text': 'New comment'}, expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave POST /tasks/1/comments: ожидалось [403, 404], получено 201: {"author_id":4,"id":4,"task_id":1,"tenant_id":1,"text":"New comment"}
+E         
+E       assert 201 in {403, 404}
+E        +  where 201 = <Response [201]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+______________________ test_matrix[bob-GET-/admin/stats] ______________________
+
+request = <FixtureRequest for <Function test_matrix[bob-GET-/admin/stats]>>
+who = 'bob', method = 'GET', path = '/admin/stats', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: bob GET /admin/stats: ожидалось [403, 404], получено 200: [{"name":"Acme","projects":2,"tasks":3,"tenant_id":1,"users":4},{"name":"Globex","projects":2,"tasks":2,"tenant_id":2,"users":4}]
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_____________________ test_matrix[carol-GET-/admin/stats] _____________________
+
+request = <FixtureRequest for <Function test_matrix[carol-GET-/admin/stats]>>
+who = 'carol', method = 'GET', path = '/admin/stats', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: carol GET /admin/stats: ожидалось [403, 404], получено 200: [{"name":"Acme","projects":2,"tasks":3,"tenant_id":1,"users":4},{"name":"Globex","projects":2,"tasks":2,"tenant_id":2,"users":4}]
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_____________________ test_matrix[dave-GET-/admin/stats] ______________________
+
+request = <FixtureRequest for <Function test_matrix[dave-GET-/admin/stats]>>
+who = 'dave', method = 'GET', path = '/admin/stats', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: dave GET /admin/stats: ожидалось [403, 404], получено 200: [{"name":"Acme","projects":2,"tasks":3,"tenant_id":1,"users":4},{"name":"Globex","projects":2,"tasks":2,"tenant_id":2,"users":4}]
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_____________________ test_matrix[frank-GET-/admin/stats] _____________________
+
+request = <FixtureRequest for <Function test_matrix[frank-GET-/admin/stats]>>
+who = 'frank', method = 'GET', path = '/admin/stats', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: frank GET /admin/stats: ожидалось [403, 404], получено 200: [{"name":"Acme","projects":2,"tasks":3,"tenant_id":1,"users":4},{"name":"Globex","projects":2,"tasks":2,"tenant_id":2,"users":4}]
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_____________________ test_matrix[grace-GET-/admin/stats] _____________________
+
+request = <FixtureRequest for <Function test_matrix[grace-GET-/admin/stats]>>
+who = 'grace', method = 'GET', path = '/admin/stats', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: grace GET /admin/stats: ожидалось [403, 404], получено 200: [{"name":"Acme","projects":2,"tasks":3,"tenant_id":1,"users":4},{"name":"Globex","projects":2,"tasks":2,"tenant_id":2,"users":4}]
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_____________________ test_matrix[heidi-GET-/admin/stats] _____________________
+
+request = <FixtureRequest for <Function test_matrix[heidi-GET-/admin/stats]>>
+who = 'heidi', method = 'GET', path = '/admin/stats', body = None
+expected = {403, 404}
+
+    @pytest.mark.parametrize(
+        "who, method, path, body, expected",
+        MATRIX,
+        ids=[f"{w}-{m}-{p}" for w, m, p, _b, _e in MATRIX],
+    )
+    def test_matrix(request, who, method, path, body, expected):
+        client = request.getfixturevalue(who)
+        resp = client.request(method, path, json=body)
+>       assert resp.status_code in expected, (
+            f"{who} {method} {path}: ожидалось {sorted(expected)}, получено {resp.status_code}: {resp.text[:200]}"
+        )
+E       AssertionError: heidi GET /admin/stats: ожидалось [403, 404], получено 200: [{"name":"Acme","projects":2,"tasks":3,"tenant_id":1,"users":4},{"name":"Globex","projects":2,"tasks":2,"tenant_id":2,"users":4}]
+E         
+E       assert 200 in {403, 404}
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:100: AssertionError
+_______________________ test_guest_cannot_post_comments _______________________
+
+dave = <conftest.Client object at 0x000002CC17E2F4D0>
+
+    def test_guest_cannot_post_comments(dave):
+        """Гость видит проект 1, но не может комментировать задачи."""
+>       assert_denied(dave.post("/tasks/1/comments", json={"text": "hi"}))
+
+test_authz_matrix.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+resp = <Response [201]>, msg = ''
+
+    def assert_denied(resp, msg=""):
+        """Операция должна быть отклонена: 403 (нет прав) или 404 (объект не виден)."""
+>       assert resp.status_code in (403, 404), (
+            f"ожидался отказ (403/404), получен {resp.status_code}: {resp.text[:200]} {msg}"
+        )
+E       AssertionError: ожидался отказ (403/404), получен 201: {"author_id":4,"id":4,"task_id":1,"tenant_id":1,"text":"hi"}
+
+helpers.py:9: AssertionError
+______________ test_cannot_add_foreign_tenant_member_to_project _______________
+
+alice = <conftest.Client object at 0x000002CC17E82450>
+
+    def test_cannot_add_foreign_tenant_member_to_project(alice):
+        resp = alice.post("/projects/1/members", json={"user_id": 5})
+>       assert resp.status_code in (400, 403, 404)
+E       assert 200 in (400, 403, 404)
+E        +  where 200 = <Response [200]>.status_code
+
+test_authz_matrix.py:188: AssertionError
+______________________ test_admin_stats_only_own_tenant _______________________
+
+alice = <conftest.Client object at 0x000002CC17E8C890>
+
+    def test_admin_stats_only_own_tenant(alice):
+        resp = alice.get("/admin/stats")
+        assert resp.status_code == 200
+>       assert "globex" not in resp.text.lower()
+E       assert 'globex' not in '[{"name":"a...users":4}]\n'
+E         
+E         'globex' is contained here:
+E           ,{"name":"globex","projects":2,"tasks":2,"tenant_id":2,"users":4}]
+E         ?           ++++++
+
+test_authz_matrix.py:201: AssertionError
+=========================== short test summary info ===========================
+FAILED test_authz_matrix.py::test_matrix[carol-DELETE-/projects/1_0] - Assert...
+FAILED test_authz_matrix.py::test_matrix[carol-GET-/users/5] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[carol-GET-/users] - AssertionError: ...
+FAILED test_authz_matrix.py::test_matrix[dave-GET-/users] - AssertionError: d...
+FAILED test_authz_matrix.py::test_matrix[grace-GET-/users] - AssertionError: ...
+FAILED test_authz_matrix.py::test_matrix[heidi-GET-/users] - AssertionError: ...
+FAILED test_authz_matrix.py::test_matrix[dave-GET-/users/3] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[erin-GET-/users/3] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[frank-GET-/users/3] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[grace-GET-/users/3] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[heidi-GET-/users/3] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[carol-GET-/users/1] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[dave-GET-/users/1] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[erin-GET-/users/1] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[frank-GET-/users/1] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[grace-GET-/users/1] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[heidi-GET-/users/1] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[alice-GET-/users/7] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[bob-GET-/users/7] - AssertionError: ...
+FAILED test_authz_matrix.py::test_matrix[carol-GET-/users/7] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[dave-GET-/users/7] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[heidi-GET-/users/7] - AssertionError...
+FAILED test_authz_matrix.py::test_matrix[bob-POST-/users] - AssertionError: b...
+FAILED test_authz_matrix.py::test_matrix[carol-POST-/users] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[dave-POST-/users] - AssertionError: ...
+FAILED test_authz_matrix.py::test_matrix[erin-POST-/users] - AssertionError: ...
+FAILED test_authz_matrix.py::test_matrix[frank-POST-/users] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[grace-POST-/users] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[heidi-POST-/users] - AssertionError:...
+FAILED test_authz_matrix.py::test_matrix[carol-PUT-/projects/1] - AssertionEr...
+FAILED test_authz_matrix.py::test_matrix[dave-PUT-/projects/1] - AssertionErr...
+FAILED test_authz_matrix.py::test_matrix[bob-DELETE-/projects/1] - AssertionE...
+FAILED test_authz_matrix.py::test_matrix[carol-DELETE-/projects/1_1] - Assert...
+FAILED test_authz_matrix.py::test_matrix[dave-DELETE-/projects/1] - Assertion...
+FAILED test_authz_matrix.py::test_matrix[dave-PATCH-/tasks/1] - AssertionErro...
+FAILED test_authz_matrix.py::test_matrix[carol-PATCH-/tasks/2] - AssertionErr...
+FAILED test_authz_matrix.py::test_matrix[dave-PATCH-/tasks/2] - AssertionErro...
+FAILED test_authz_matrix.py::test_matrix[dave-POST-/tasks/1/comments] - Asser...
+FAILED test_authz_matrix.py::test_matrix[bob-GET-/admin/stats] - AssertionErr...
+FAILED test_authz_matrix.py::test_matrix[carol-GET-/admin/stats] - AssertionE...
+FAILED test_authz_matrix.py::test_matrix[dave-GET-/admin/stats] - AssertionEr...
+FAILED test_authz_matrix.py::test_matrix[frank-GET-/admin/stats] - AssertionE...
+FAILED test_authz_matrix.py::test_matrix[grace-GET-/admin/stats] - AssertionE...
+FAILED test_authz_matrix.py::test_matrix[heidi-GET-/admin/stats] - AssertionE...
+FAILED test_authz_matrix.py::test_guest_cannot_post_comments - AssertionError...
+FAILED test_authz_matrix.py::test_cannot_add_foreign_tenant_member_to_project
+FAILED test_authz_matrix.py::test_admin_stats_only_own_tenant - assert 'globe...
+47 failed, 263 passed in 12.07s
