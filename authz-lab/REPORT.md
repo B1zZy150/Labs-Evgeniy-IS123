@@ -182,9 +182,9 @@
 
 ```text
 besso@XYI MINGW64 ~/OneDrive/Рабочий стол/authz-lab
-$ curl -i -s -X POST [http://127.0.0.1:8000/_reset](http://127.0.0.1:8000/_reset)
+$ curl -i -s -X POST http://127.0.0.1:8000/_reset
 echo ""
-curl -i -s -X POST [http://127.0.0.1:8000/login](http://127.0.0.1:8000/login) \
+curl -i -s -X POST http://127.0.0.1:8000/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"alice@acme.test","password":"password123"}'
 HTTP/1.1 200 OK
@@ -206,7 +206,7 @@ Connection: close
 {"token":"ede24dde31af8800398b2f8aeca8723b","user":{"bio":"\u041e\u0441\u043d\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430 Acme","email":"alice@acme.test","id":1,"is_active":true,"name":"Alice","role":"owner","tenant_id":1}}
 (.venv) 
 besso@XYI MINGW64 ~/OneDrive/Рабочий стол/authz-lab
-$ curl -i -s [http://127.0.0.1:8000/projects/3](http://127.0.0.1:8000/projects/3) -H "Authorization: Bearer ede24dde31af8800398b2f8aeca8723b"
+$ curl -i -s http://127.0.0.1:8000/projects/3 -H "Authorization: Bearer ede24dde31af8800398b2f8aeca8723b"
 HTTP/1.1 404 NOT FOUND
 Server: Werkzeug/3.1.9 Python/3.11.0
 Date: Sun, 29 Nov 2026 05:49:42 GMT
